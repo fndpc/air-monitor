@@ -1,12 +1,13 @@
 from machine import Pin, freq
+from time import ticks_ms, ticks_add, ticks_diff, sleep_ms
 import s3lcd
-import chango_16
 
 freq(240_000_000)
 
 Pin(15, Pin.OUT).value(1)
 Pin(9, Pin.OUT).value(1)
-Pin(38, Pin.OUT).value(1)
+backlight = Pin(38, Pin.OUT)
+backlight.value(1)
 
 bus = s3lcd.I80_BUS(
     (39, 40, 41, 42, 45, 46, 47, 48),
