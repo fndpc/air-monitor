@@ -1,10 +1,16 @@
 import s3lcd
+from ui.data.fonts import (
+    manrope_bold_32,
+    manrope_extrabold_72,
+    manrope_medium_18,
+    manrope_medium_22,
+    manrope_semibold_16,
+)
 import manrope_extrabold_72
 import manrope_medium_22
 import manrope_bold_32
 import manrope_medium_18
 import manrope_semibold_16
-
 
 BLACK = s3lcd.color565(10, 10, 10)
 WHITE = s3lcd.color565(255, 255, 255)
