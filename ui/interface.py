@@ -6,11 +6,13 @@ from ui.data.fonts import (
     manrope_medium_22,
     manrope_semibold_16,
 )
-import manrope_extrabold_72
-import manrope_medium_22
-import manrope_bold_32
-import manrope_medium_18
-import manrope_semibold_16
+from ui.data.fonts import (
+    manrope_semibold_16,
+    manrope_medium_22,
+    manrope_medium_18,
+    manrope_extrabold_72,
+    manrope_bold_32,
+)
 
 BLACK = s3lcd.color565(10, 10, 10)
 WHITE = s3lcd.color565(255, 255, 255)
@@ -24,7 +26,7 @@ def fill_screen(tft):
     tft.fill(BLACK)
 
 
-def draw_ui(tft, co2, temperature, humidity):
+def draw_ui(tft, co2, temperature, humidity, battery_lvl):
     """
     Отрисовывает все элементы на экране, на основе входных данных
     """
@@ -45,5 +47,11 @@ def draw_ui(tft, co2, temperature, humidity):
     tft.hline(10, 110, 300, GRAY)
     tft.vline(170, 119, 42, GRAY)
 
-    tft.png("full.png", 230, 4)
-    tft.write(manrope_semibold_16, "85%", 276, 4, LIGHT_GREY, TRANSPARENT)
+    if battery_lvl <= 20:
+        tft.png("low.png", 230, 4)
+    elif battery_lvl < 70:
+        tft.png("mid.png", 230, 4)
+    else:
+        tft.png("full.png", 230, 4)
+        
+    tft.write(manrope_semibold_16, f"{battery_lvl}%", 276, 4, LIGHT_GREY, TRANSPARENT)
