@@ -1,7 +1,7 @@
-from machine import Timer
+from machine import Pin, freq
+from time import ticks_ms, ticks_add, ticks_diff, sleep_ms
+import s3lcd
 
-
-tft.show()
 
 button = Pin(14, Pin.IN, Pin.PULL_UP)
 
