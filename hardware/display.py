@@ -32,6 +32,7 @@ class Display:
             rotation=1,
             options=0,
         )
+        tft.init()
         self._tft = tft
 
     def clear(self):
