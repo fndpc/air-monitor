@@ -28,10 +28,11 @@ class Sensor:
         return crc
         return crc
 
-    def read_sensor(self):
-        # Команда чтения измерений SCD40
-        self._i2c.writeto(self._address, b"\xEC\x05")
-        sleep_ms(1)
+    def start_measurement(self) -> None:
+        sleep_ms(1000)
+        self._i2c.writeto(0x62, b"\x21\xAC")
+
+    def read_measurement(self):
         data = self._i2c.readfrom(self._address, 9)
 
         if len(data) < 9:
@@ -45,7 +46,6 @@ class Sensor:
             raise ValueError("Temperature CRC error")
 
         if self.crc8(data[6:8]) != data[8]:
-            raise ValueError("Humidity CRC error")
             raise ValueError("Humidity CRC error")
 
         co2 = (data[0] << 8) | data[1]
