@@ -42,28 +42,3 @@ class Display():
     def show_info(self, co2, temperature, humidity, battery_lvl):
         draw_ui(self._tft, co2, temperature, humidity, battery_lvl)
         self._tft.show()
-
-
-
-# -------------------------
-# Автоматическое обновление
-# -------------------------
-
-def measurement_tick(timer):
-    try:
-        micropython.schedule(update_screen, 0)
-    except RuntimeError:
-        print("Update skipped: scheduler busy")
-
-
-measurement_timer = Timer(-1)
-
-# Первый запрос показаний
-update_screen()
-
-# Далее обновляем каждые 5,5 секунды
-measurement_timer.init(
-    period=5500,
-    mode=Timer.PERIODIC,
-    callback=measurement_tick
-)

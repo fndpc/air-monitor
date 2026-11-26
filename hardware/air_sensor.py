@@ -33,12 +33,29 @@ class Sensor:
         self._i2c.writeto(0x62, b"\x21\xAC")
 
     def read_measurement(self):
+        # Запрашиваем статус готовности данных
+        self._i2c.writeto(self._address, b"\xE4\xB8")
+        sleep_ms(1)
+
+        status_data = self._i2c.readfrom(self._address, 3)
+
+        # Проверяем CRC статуса
+        if self.crc8(status_data[0:2]) != status_data[2]:
+            raise ValueError("Data ready status CRC error")
+
+        status = (status_data[0] << 8) | status_data[1]
+
+        # Проверяем младшие 11 бит
+        if (status & 0x07FF) == 0:
+            return None
+
+        # Данные готовы — читаем измерения
+        self._i2c.writeto(self._address, b"\xEC\x05")
+        sleep_ms(1)
+
         data = self._i2c.readfrom(self._address, 9)
 
-        if len(data) < 9:
-            raise ValueError("Not enough data received from sensor")
-
-        # Проверка CRC всех трех значений
+        # Проверяем CRC всех трех значений
         if self.crc8(data[0:2]) != data[2]:
             raise ValueError("CO2 CRC error")
 
