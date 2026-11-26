@@ -23,9 +23,17 @@ class Sensor:
 
         return crc
 
-    def start_measurement(self) -> None:
+    def start_measurement(self):
         sleep_ms(1000)
-        self._i2c.writeto(0x62, b"\x21\xac")
+
+        try:
+            self._i2c.writeto(self._address, b"\x3F\x86")
+            sleep_ms(500)
+        except OSError:
+            # Датчик мог уже находиться в режиме ожидания
+            pass
+
+        self._i2c.writeto(self._address, b"\x21\xAC")
 
     def read_measurement(self):
         # Запрашиваем статус готовности данных
