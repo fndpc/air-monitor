@@ -26,7 +26,6 @@ class Sensor:
                     crc = (crc << 1) & 0xFF
 
         return crc
-        return crc
 
     def start_measurement(self) -> None:
         sleep_ms(1000)
@@ -71,6 +70,6 @@ class Sensor:
         temperature = -45 + 175 * raw_temp / 65535
 
         raw_humidity = (data[6] << 8) | data[7]
-        humidity = 100 * raw_humidity / 65535
+        humidity = int(100 * raw_humidity / 65535)
 
         return co2, temperature, humidity

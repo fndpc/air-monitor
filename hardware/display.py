@@ -1,7 +1,5 @@
 from machine import Pin, freq
-from time import ticks_ms, ticks_add, ticks_diff, sleep_ms
 import s3lcd
-from s3lcd import ESPLCD
 from ui.interface import fill_screen, draw_ui
 
 class Display():

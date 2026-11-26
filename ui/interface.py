@@ -32,7 +32,7 @@ def draw_ui(tft, co2, temperature, humidity, battery_lvl):
     """
     fill_screen(tft)
 
-    if co2 < 1000:
+    if co2 <= 1000:
         CO2_LVL_COLOR = s3lcd.color565(11, 218, 81)
     elif co2 > 1000 and co2 < 1400:
         CO2_LVL_COLOR = s3lcd.color565(255, 165, 0)
