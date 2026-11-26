@@ -32,8 +32,15 @@ def draw_ui(tft, co2, temperature, humidity, battery_lvl):
     """
     fill_screen(tft)
 
+    if co2 < 1000:
+        CO2_LVL_COLOR = s3lcd.color565(11, 218, 81)
+    elif co2 > 1000 and co2 < 1400:
+        CO2_LVL_COLOR = s3lcd.color565(255, 165, 0)
+    else:
+        CO2_LVL_COLOR = s3lcd.color565(255, 44, 44)
+
     tft.png("leaf.png", 10, 44)
-    tft.write(manrope_extrabold_72, str(co2), 103, 32, WHITE, TRANSPARENT)
+    tft.write(manrope_extrabold_72, str(co2), 103, 32, CO2_LVL_COLOR, TRANSPARENT)
     tft.write(manrope_medium_22, "ppm", 254, 63, LIGHT_GREY, TRANSPARENT)
 
     tft.png("temperature.png", 19, 119)
