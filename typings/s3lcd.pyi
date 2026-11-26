@@ -19,25 +19,12 @@ class I80_BUS:
 
 class ESPLCD:
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
-
     def init(self) -> None: ...
-
     def fill(self, color: int) -> None: ...
-
     def hline(self, x: int, y: int, width: int, color: int) -> None: ...
-
     def vline(self, x: int, y: int, height: int, color: int) -> None: ...
-
     def write(
-        self,
-        font: Any,
-        text: str,
-        x: int,
-        y: int,
-        foreground: int,
-        background: int
+        self, font: Any, text: str, x: int, y: int, foreground: int, background: int
     ) -> int: ...
-
     def png(self, filename: str, x: int, y: int) -> None: ...
-
     def show(self) -> None: ...

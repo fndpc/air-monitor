@@ -1,8 +1,10 @@
-from machine import Pin, freq
 import s3lcd
-from ui.interface import fill_screen, draw_ui
+from machine import Pin, freq
 
-class Display():
+from ui.interface import draw_ui, fill_screen
+
+
+class Display:
     def __init__(self):
         """Инициализирует дисплей"""
         freq(240_000_000)
@@ -10,7 +12,7 @@ class Display():
         Pin(9, Pin.OUT).value(1)
         backlight = Pin(38, Pin.OUT)
         backlight.value(1)
-    
+
         bus = s3lcd.I80_BUS(
             (39, 40, 41, 42, 45, 46, 47, 48),
             dc=7,

@@ -1,16 +1,12 @@
-from machine import I2C, Pin
 from time import sleep_ms
+
+from machine import I2C, Pin
 
 
 class Sensor:
     def __init__(self):
         self._address = 0x62
-        self._i2c = I2C(
-            0,
-            sda=Pin(43),
-            scl=Pin(44),
-            freq=100000
-        )
+        self._i2c = I2C(0, sda=Pin(43), scl=Pin(44), freq=100000)
 
     @staticmethod
     def crc8(data):
@@ -29,11 +25,11 @@ class Sensor:
 
     def start_measurement(self) -> None:
         sleep_ms(1000)
-        self._i2c.writeto(0x62, b"\x21\xAC")
+        self._i2c.writeto(0x62, b"\x21\xac")
 
     def read_measurement(self):
         # Запрашиваем статус готовности данных
-        self._i2c.writeto(self._address, b"\xE4\xB8")
+        self._i2c.writeto(self._address, b"\xe4\xb8")
         sleep_ms(1)
 
         status_data = self._i2c.readfrom(self._address, 3)
@@ -49,7 +45,7 @@ class Sensor:
             return None
 
         # Данные готовы — читаем измерения
-        self._i2c.writeto(self._address, b"\xEC\x05")
+        self._i2c.writeto(self._address, b"\xec\x05")
         sleep_ms(1)
 
         data = self._i2c.readfrom(self._address, 9)

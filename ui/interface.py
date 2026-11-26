@@ -1,17 +1,11 @@
 import s3lcd
+
 from ui.data.fonts import (
     manrope_bold_32,
     manrope_extrabold_72,
     manrope_medium_18,
     manrope_medium_22,
     manrope_semibold_16,
-)
-from ui.data.fonts import (
-    manrope_semibold_16,
-    manrope_medium_22,
-    manrope_medium_18,
-    manrope_extrabold_72,
-    manrope_bold_32,
 )
 
 BLACK = s3lcd.color565(10, 10, 10)
@@ -60,5 +54,5 @@ def draw_ui(tft, co2, temperature, humidity, battery_lvl):
         tft.png("/ui/data/icons/mid.png", 230, 4)
     else:
         tft.png("/ui/data/icons/full.png", 230, 4)
-        
+
     tft.write(manrope_semibold_16, f"{battery_lvl}%", 276, 4, LIGHT_GREY, TRANSPARENT)
