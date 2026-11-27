@@ -43,6 +43,7 @@ def update_screen():
     co2, temperature, humidity = data
 
     display.show_info(co2, temperature, humidity, last_battery_level)
+    display.set_backlight(co2 > 1000)
 
 
 while True:
