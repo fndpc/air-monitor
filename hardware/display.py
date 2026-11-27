@@ -10,8 +10,8 @@ class Display:
         freq(240_000_000)
         Pin(15, Pin.OUT).value(1)
         Pin(9, Pin.OUT).value(1)
-        backlight = Pin(38, Pin.OUT)
-        backlight.value(1)
+        self._backlight = Pin(38, Pin.OUT)
+        self._backlight.value(1)
 
         bus = s3lcd.I80_BUS(
             (39, 40, 41, 42, 45, 46, 47, 48),
@@ -34,6 +34,9 @@ class Display:
         )
         tft.init()
         self._tft = tft
+
+    def set_backlight(self, value):
+        self._backlight.value(1 if value else 0)
 
     def clear(self):
         """Очищает экран, заливая его черным"""
