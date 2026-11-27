@@ -34,12 +34,14 @@ screen_until = ticks_ms()
 last_button_state = button.value()
 last_button_press = ticks_ms()
 
+co2_was_high = True
 
 def update_screen():
     global last_battery_level
     global last_battery_update
     global last_measurement
     global screen_until
+    global co2_was_high
 
     now = ticks_ms()
 
@@ -61,9 +63,14 @@ def update_screen():
 
     co2, temperature, humidity = data
 
-    if co2 <= CO2_LIMIT:
-        screen_until = ticks_add(ticks_ms(), 2000)
+    # CO2 превысил норму
+    if co2 > CO2_LIMIT:
+        co2_was_high = True
 
+    # CO2 вернулся в норму после превышения
+    elif co2_was_high:
+        screen_until = ticks_add(now, 2000)
+        co2_was_high = False
 
     display.show_info(
         co2,
@@ -71,7 +78,6 @@ def update_screen():
         humidity,
         last_battery_level
     )
-
 
 while True:
     now = ticks_ms()
