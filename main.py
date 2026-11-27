@@ -39,6 +39,7 @@ def update_screen():
     global last_battery_level
     global last_battery_update
     global last_measurement
+    global screen_until
 
     now = ticks_ms()
 
@@ -59,6 +60,10 @@ def update_screen():
         last_measurement = data
 
     co2, temperature, humidity = data
+
+    if co2 <= CO2_LIMIT:
+        screen_until = ticks_add(ticks_ms(), 2000)
+
 
     display.show_info(
         co2,
@@ -89,7 +94,6 @@ while True:
         update_screen()
         last_sensor_check = now
 
-    sleep_ms(2000)
     # Определяем, должен ли экран быть включён
     co2 = last_measurement[0]
 
