@@ -2,3 +2,4 @@ generated_fonts
 .venv
 repl_code.py
 __pycache__
+.ruff_cache

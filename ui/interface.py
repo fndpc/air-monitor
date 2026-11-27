@@ -38,7 +38,7 @@ def draw_ui(tft, co2, temperature, humidity, battery_lvl):
     tft.write(manrope_medium_22, "ppm", 254, 63, LIGHT_GREY, TRANSPARENT)
 
     tft.png("/ui/data/icons/temperature.png", 19, 119)
-    tft.write(manrope_bold_32, str(temperature), 67, 124, WHITE, TRANSPARENT)
+    tft.write(manrope_bold_32, f"{temperature:.1f}", 67, 124, WHITE, TRANSPARENT)
     tft.write(manrope_medium_18, "°C", 139, 131, LIGHT_GREY, TRANSPARENT)
 
     tft.png("/ui/data/icons/drop.png", 186, 119)
