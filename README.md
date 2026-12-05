@@ -174,3 +174,24 @@ ruff format --check main.py hardware ui/interface.py typings
 
 Фактические I²C-пины, наличие `s3lcd`, вывод PNG и точность ADC необходимо
 проверять на самой LILYGO T-Display-S3.
+
+## Источники и документация
+
+При разработке проекта использовались официальная документация производителей, репозитории с реализациями MicroPython и драйверов дисплея, а также технические документы Sensirion.
+
+### LILYGO T-Display-S3 и дисплей
+
+- [LILYGO MicroPython](https://github.com/Xinyuan-LilyGO/lilygo-micropython#t-displays3) — репозиторий MicroPython для плат LILYGO. Использовался как справочный материал по поддержке плат и особенностям MicroPython на устройствах производителя.
+- [LILYGO T-Display-S3](https://github.com/Xinyuan-LilyGO/T-Display-S3) — официальный репозиторий платы. Содержит аппаратную документацию, схемы, примеры, размеры и сведения о компонентах платы.
+- [st7789s3_mpy](https://github.com/russhughes/st7789s3_mpy) — реализация драйвера дисплея ST7789 для MicroPython на языке C. Использовалась как дополнительный технический источник по работе с дисплеем и его графическими возможностями.
+- [MicroPython_LiLyGo_TDisplay_S3_SmartConfig](https://github.com/PIBSAS/MicroPython_LiLyGo_TDisplay_S3_SmartConfig/tree/main) — репозиторий с кастомной сборкой MicroPython для LILYGO T-Display-S3. Содержит драйвер `s3lcd` и другие компоненты, необходимые для работы дисплея. На основе этой сборки выбрана прошивка, используемая в проекте.
+
+### MicroPython
+
+- [MicroPython: поиск по документации IRQ](https://docs.micropython.org/en/latest/search.html?q=irq&check_keywords=yes&area=default) — документация MicroPython по обработке прерываний. Использовалась при изучении обработки событий от аппаратных кнопок и GPIO.
+
+### Датчик Sensirion SCD40 / SCD4x
+
+- [SCD4x Datasheet](https://sensirion.com/media/documents/48C4B7FB/64C134E7/Sensirion_SCD4x_Datasheet.pdf) — техническая спецификация семейства датчиков SCD4x. Описывает характеристики датчика, интерфейс I²C, команды управления, формат измерений, электрические параметры и временные ограничения.
+- [SCD4x Design-In Guide](https://sensirion.com/media/documents/0D0C9129/623B1183/Sensirion_CO2_Sensors_SCD4x_design-in_guide.pdf) — руководство по интеграции датчика в устройство. Содержит рекомендации по размещению датчика, вентиляции корпуса, теплоизоляции от нагревающихся компонентов и стабильности питания.
+- [SCD4x Testing Guide](https://sensirion.com/media/documents/7E9BD4B5/6183F7BE/Sensirion_CO2_Sensors_SCD4x_testing_guide.pdf) — руководство по проверке и оценке работы датчиков SCD4x. Описывает последовательность тестирования, проверку характеристик, самодиагностику и процедуру принудительной калибровки (FRC).
