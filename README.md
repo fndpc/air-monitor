@@ -189,9 +189,10 @@ ruff format --check main.py hardware ui/interface.py typings
 ### MicroPython
 
 - [MicroPython: поиск по документации IRQ](https://docs.micropython.org/en/latest/search.html?q=irq&check_keywords=yes&area=default) — документация MicroPython по обработке прерываний. Использовалась при изучении обработки событий от аппаратных кнопок и GPIO.
-
+- [Веб-сайт для установки прошивки на ESP](https://esptool.spacehuhn.com/)
 ### Датчик Sensirion SCD40 / SCD4x
 
 - [SCD4x Datasheet](https://sensirion.com/media/documents/48C4B7FB/64C134E7/Sensirion_SCD4x_Datasheet.pdf) — техническая спецификация семейства датчиков SCD4x. Описывает характеристики датчика, интерфейс I²C, команды управления, формат измерений, электрические параметры и временные ограничения.
 - [SCD4x Design-In Guide](https://sensirion.com/media/documents/0D0C9129/623B1183/Sensirion_CO2_Sensors_SCD4x_design-in_guide.pdf) — руководство по интеграции датчика в устройство. Содержит рекомендации по размещению датчика, вентиляции корпуса, теплоизоляции от нагревающихся компонентов и стабильности питания.
 - [SCD4x Testing Guide](https://sensirion.com/media/documents/7E9BD4B5/6183F7BE/Sensirion_CO2_Sensors_SCD4x_testing_guide.pdf) — руководство по проверке и оценке работы датчиков SCD4x. Описывает последовательность тестирования, проверку характеристик, самодиагностику и процедуру принудительной калибровки (FRC).
+
